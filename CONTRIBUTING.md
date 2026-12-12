@@ -1,6 +1,6 @@
 # Contributing to ANP
 
-ANP (Agent Notarization & Negotiation Protocol) is an open specification. It is currently a **draft concept** (v0.2), which means the most valuable contributions right now are *design feedback* — challenging assumptions, finding gaps, and pressure-testing the protocol against real use cases.
+ANP (Agent Notarization & Negotiation Protocol) is an open specification. It is currently a **draft concept** (v0.3), which means the most valuable contributions right now are *design feedback* — challenging assumptions, finding gaps, and pressure-testing the protocol against real use cases.
 
 ## Setup
 
@@ -46,7 +46,7 @@ Spec versions are released as **annotated git tags + GitHub Releases** (e.g. `v0
 
 - **Discuss a design question** → open a [GitHub Issue](../../issues). Describe the scenario, the part of the spec it touches (cite the section, e.g. `§9.4`), and what you think is wrong, missing, or ambiguous.
 - **Propose a change to the spec** → open a Pull Request against [`SPEC.md`](./SPEC.md). Keep each PR focused on one coherent change and explain the *why* in the description.
-- **Report a real-world use case** → open an Issue labelled `use-case`. Concrete scenarios sharpen the spec more than abstract debate.
+- **Report a real-world use case** → open an Issue that describes the scenario. Concrete scenarios sharpen the spec more than abstract debate.
 
 ## Issues
 
