@@ -13,3 +13,7 @@ Thumbs.db
 *.log
 .tmp/
 node_modules/
+
+# Agent instruction files stay local (rules for everyone: CONTRIBUTING.md)
+AGENTS.md
+CLAUDE.md
