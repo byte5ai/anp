@@ -16,6 +16,28 @@ script/setup
 - **Propose a change to the spec** → open a Pull Request against [`SPEC.md`](./SPEC.md). Keep each PR focused on one coherent change and explain the *why* in the description.
 - **Report a real-world use case** → open an Issue labelled `use-case`. Concrete scenarios sharpen the spec more than abstract debate.
 
+## Issues
+
+Every issue has a **Type** (Bug, Feature or Task); open issues have exactly
+one **Progress** value, optionally a **Priority** (Urgent, High, Medium, Low),
+and any number of tags (labels).
+
+- Bug: behaves differently than intended, regressions included.
+  Feature: changes what the product can do. Task: everything else.
+- Progress: Needs triage (opened from outside, not yet reviewed), Accepted,
+  Needs info (waiting for the reporter), In progress,
+  Needs maintainer (waiting for a decision or approval), Blocked (external).
+- Whoever sets Needs info, Needs maintainer or Blocked says in a comment what
+  is missing.
+- Blocked by another issue: set the "blocked by" dependency.
+- Rejected issues are closed as "Not planned" or "Duplicate", with a comment.
+- Set field values via the API only with `POST …/issue-field-values`, never
+  with `PUT`.
+
+New issues get their first Progress value automatically
+(`.github/workflows/issue-progress.yml`). Details: byte5 engineering
+standards, issue classification.
+
 ## What makes a good spec contribution
 
 - **Be concrete.** Cite the section. Prefer "in §7.4 the N-party fork case is undefined because …" over "the contracting flow is unclear."
