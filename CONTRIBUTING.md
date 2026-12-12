@@ -4,11 +4,43 @@ ANP (Agent Notarization & Negotiation Protocol) is an open specification. It is 
 
 ## Setup
 
-This is a documentation repository — no dependencies to install. Run the setup script once to activate the git hooks (which block accidental direct pushes to `main`):
+This is a documentation repository — no dependencies to install, no build. "Tests" means `script/check` (documentation validation: required files present, balanced code fences); CI runs it as the required check `docs-check`. Run the setup script once to activate the git hooks (`git config core.hooksPath .hooks`) and run the check:
 
 ```bash
 script/setup
 ```
+
+The `pre-push` hook blocks direct pushes to `main`/`master`; the `pre-commit` hook refuses commits made in the main clone instead of a worktree. Override the push block only when explicitly instructed:
+
+```bash
+ALLOW_PUSH_TO_MAIN=1 git push origin main
+```
+
+## Working on this repository
+
+These rules apply to everyone, humans and AI agents (Claude, Codex, Copilot, …) alike.
+
+### Git workflow
+
+- **Never push directly to `main`.** All changes go through feature branches and pull requests: branch off `main`, open a PR, let `docs-check` pass, then merge.
+- **Branch names** use a prefix: `feat/`, `fix/`, `refactor/`, `docs/`, `chore/`.
+- **Conventional commits:** `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `release:`.
+- **Never force-push** to a shared branch.
+- **Never commit secrets** (`.env`, API keys, tokens, credentials).
+- **Never skip hooks** (`--no-verify`).
+- **No AI-attribution trailers.** Do not add `Co-Authored-By:` or "Generated with …" footers to commits or PR bodies. Commits use the configured git identity only.
+
+### Pull requests
+
+- Short title (under 70 characters) with a conventional prefix.
+- One logical change per PR.
+- Cite the affected spec section (e.g. `§9.4`) in the description.
+- State the **trust impact** if the change shifts a trust root (chain account/consensus, terminal arbiter/panel, data availability); otherwise write "none".
+- `docs-check` (CI) must be green before the PR is merged.
+
+### Releases
+
+Spec versions are released as **annotated git tags + GitHub Releases** (e.g. `v0.3`); there is no package registry. Never release without explicit instruction from a maintainer. Process: [`RELEASING.md`](./RELEASING.md).
 
 ## How to contribute
 
