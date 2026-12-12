@@ -1,18 +1,33 @@
 name: ci
 
+# Required check "docs-check" (branch protection on main). Runs once per
+# change, on the pull request only: a push trigger would run the same check
+# again for every PR commit and once more after the merge. Start it by hand
+# (workflow_dispatch) to check main or any other branch. No trigger-level
+# paths filter: a required check must start on every PR.
+
 on:
-  push:
-    branches: ["**"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# PR runs: a new push cancels the old run. Manual runs (also on main) are
+# never cancelled; a new one waits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   docs-check:
     name: docs-check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # Hang protection only: the check finishes in seconds.
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Run documentation checks
         run: bash script/check
